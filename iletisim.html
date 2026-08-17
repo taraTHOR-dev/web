@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim - Fire Shield</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #111;
+      color: white;
+      line-height: 1.6;
+    }
+    header {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    header .logo {
+      width: 120px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 18px;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #f39c12;
+    }
+    section {
+      padding: 50px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.7);
+      margin: 20px;
+      border-radius: 10px;
+    }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: left;
+      background: #222;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+    label {
+      font-size: 16px;
+      color: #f39c12;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 3px;
+      margin: 10px 0;
+      border: 1px solid #f39c12;
+      border-radius: 5px;
+      background: #333;
+      color: white;
+      font-size: 14px;
+    }
+    button {
+      background: #f39c12;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #e67e22;
+    }
+    footer {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      margin-top: 30px;
+    }
+    #map {
+      height: 400px;
+      width: 100%;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+
+  <header>
+    <img src="WhatsApp Image 2025-03-02 at 00.23.18.jpeg" alt="Fire Shield Logo" class="logo">
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="urunumuz.html">Ürünümüz</a>
+      <a href="iletisim.html">İletişim</a>
+      <a href="hakkimizda.html">Hakkımızda</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Bizimle İletişime Geçin</h2>
+    <p>Herhangi bir sorunuz veya öneriniz varsa, lütfen bizimle iletişime geçin.</p>
+
+    <form id="contactForm">
+      <label for="name">Adınız:</label>
+      <input type="text" id="name" name="name" required>
+      
+      <label for="email">E-posta Adresiniz:</label>
+      <input type="email" id="email" name="email" required>
+      
+      <label for="message">Mesajınız:</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+
+      <button type="submit">Mesaj Gönder</button>
+    </form>
+
+    <div id="responseMessage" style="display: none; margin-top: 20px; color: #f39c12;">
+      Mesajınız başarıyla gönderildi. Teşekkür ederiz!
+    </div>
+
+    <!-- OpenStreetMap Container -->
+    <div id="map"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Fire Shield - Tüm hakları saklıdır - Küçükyalı MTAL tarafından üretilmiştir.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    var map = L.map('map').setView([40.94983, 29.13015], 15); // Küçükyalı MTAL'ın koordinatları
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    var marker = L.marker([40.94983, 29.13015]).addTo(map);
+    marker.bindPopup("<b>Küçükyalı MTAL</b>").openPopup();
+  </script>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+
+      console.log("Mesaj Gönderen: " + name);
+      console.log("E-posta Adresi: " + email);
+      console.log("Mesaj: " + message);
+
+      document.getElementById('responseMessage').style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
